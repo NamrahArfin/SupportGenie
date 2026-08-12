@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap');
+
+@import "tailwindcss";
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Custom palette matching a Vibrant Cyberpunk aesthetic */
+  --color-brand-50: #fdf2f8;
+  --color-brand-100: #fce7f3;
+  --color-brand-400: #f472b6;
+  --color-brand-500: #ec4899;
+  --color-brand-600: #db2777;
+  --color-brand-700: #be185d;
+  --color-brand-900: #831843;
+
+  --color-accent-400: #22d3ee;
+  --color-accent-500: #06b6d4;
+
+  --color-dark-bg: #0b0f19;
+  --color-dark-panel: #111827;
+  --color-dark-border: #1f2937;
+  --color-dark-hover: #374151;
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+  color-scheme: dark light;
+}
+
+:root.light {
+  /* Soft Colored Light Palette */
+  --color-dark-bg: #eef2ff; /* Indigo-50: Beautiful pale lavender/blue background */
+  --color-dark-panel: #f8fafc; /* Slate-50: Very light cool-tinted panels, not pure white */
+  --color-dark-border: #c7d2fe; /* Indigo-200: Soft colored borders */
+  --color-dark-hover: #e0e7ff; /* Indigo-100: Colored hover state */
+
+  /* Tinted Gray scale - replacing harsh blacks/grays with deep navy and indigo */
+  --color-gray-50: #1e1b4b;  /* Indigo-950 */
+  --color-gray-100: #312e81; /* Indigo-900 */
+  --color-gray-200: #3730a3; /* Indigo-800 */
+  --color-gray-300: #4338ca; /* Indigo-700: Main text */
+  --color-gray-400: #4f46e5; /* Indigo-600 */
+  --color-gray-500: #6366f1; /* Indigo-500 */
+  --color-gray-600: #818cf8; /* Indigo-400 */
+  --color-gray-700: #c7d2fe; /* Indigo-200: Soft colored dividers */
+  --color-gray-800: #ffffff; /* Pure white for nested inner panels to pop against the colored background */
+  --color-gray-900: #eef2ff;
+  --color-gray-950: #f8fafc;
+
+  /* Invert Black/White to deep navy */
+  --color-white: #1e1b4b; 
+  --color-black: #ffffff;
+
+  color-scheme: light;
+}
+
+:root.light body {
+  color: #312e81;
+  background: #eef2ff;
+}
+
+:root.light .markdown-prose pre {
+  background: #ffffff;
+  border-color: #c7d2fe;
+}
+
+:root.light .markdown-prose code {
+  color: #312e81;
+  background: rgba(99, 102, 241, 0.1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-dark-bg);
+  color: #f3f4f6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbars for dashboard zones */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.45);
+}
+
+/* Glassmorphism utility helpers */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.4);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(236, 72, 153, 0.15); /* Subtle pink glow */
+}
+
+:root.light .glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+}
+
+.markdown-prose p {
+  margin-bottom: 0.75em;
+}
+.markdown-prose p:last-child {
+  margin-bottom: 0;
+}
+.markdown-prose a {
+  color: var(--color-brand-400, #818cf8);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.markdown-prose a:hover {
+  color: var(--color-brand-300, #a5b4fc);
+}
+.markdown-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+.markdown-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin-bottom: 0.75em;
+}
+.markdown-prose li {
+  margin-bottom: 0.25em;
+}
+.markdown-prose h1, .markdown-prose h2, .markdown-prose h3, .markdown-prose h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+  color: #ffffff;
+}
+.markdown-prose h1 { font-size: 1.5em; }
+.markdown-prose h2 { font-size: 1.25em; }
+.markdown-prose h3 { font-size: 1.1em; }
+.markdown-prose code {
+  font-family: var(--font-mono);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: #e2e8f0;
+}
+.markdown-prose pre {
+  background: #000000;
+  padding: 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  border: 1px solid var(--color-dark-border);
+}
+.markdown-prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: #e2e8f0;
+}
+.markdown-prose blockquote {
+  border-left: 3px solid var(--color-brand-500, #6366f1);
+  padding-left: 1em;
+  margin-left: 0;
+  color: #9ca3af;
+  font-style: italic;
+}
+.markdown-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+.markdown-prose th, .markdown-prose td {
+  border: 1px solid var(--color-dark-border, #1f2937);
+  padding: 0.5em;
+  text-align: left;
+}
+.markdown-prose th {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+}

@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # Database Service
+  mongodb:
+    image: mongo:latest
+    container_name: supportgenie-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - supportgenie-network
+
+  # Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: supportgenie-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - MONGODB_URI=mongodb://mongodb:27017
+      - DATABASE_NAME=supportgenie
+      - WEB_SEARCH_API_KEY=${WEB_SEARCH_API_KEY}
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+    depends_on:
+      - mongodb
+    networks:
+      - supportgenie-network
+
+networks:
+  supportgenie-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
