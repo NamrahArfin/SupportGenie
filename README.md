@@ -158,10 +158,6 @@ docker run -d -p 27017:27017 --name mongodb mongo:latest
 
 ---
 
-## 📝 License
-
-This project is licensed under the MIT License.
-
 <div align="center">
-  <i>Built with ❤️ by the SupportGenie Development Team</i>
+  <i>Built with ❤️</i>
 </div>
