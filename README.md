@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="frontend/public/logo.png" alt="SupportGenie Logo" width="200"/>
+  <img src="frontend/public/logo-circle.png" alt="SupportGenie Logo" width="200"/>
   <h1>SupportGenie</h1>
   <p><strong>A production-quality, full-stack Autonomous AI Agent application.</strong></p>
   
